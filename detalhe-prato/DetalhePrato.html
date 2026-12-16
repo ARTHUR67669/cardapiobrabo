@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhe do Prato | Cardápio Acessível</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/detalhe-prato.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Contextual Header -->
+    <header class="app-header app-header-contextual">
+      <a
+        href="../cardapio/Cardapio.html"
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        aria-label="Voltar ao cardápio"
+        class="btn-icon-back"
+      >
+        <span class="material-symbols-outlined icon-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <span class="brand-title" data-design-text-token="headline-md">Detalhe do prato</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main app-main-compact">
+
+      <!-- Dish Photo + Dietary Tags + Title -->
+      <section class="search-section">
+        <img
+          src="https://lh3.googleusercontent.com/aida/ALJJyrDn0vi64NNewxq5QUr7kjLXqafra-WllRaqfz54fwIdxNxocxoqLyBQp--_jll_8aTmQyKNcq2yilObylNIaUXpspg1h9XYTIWvdQ7TUuVOj50sNpLjMxbjnqww0iq-pkLwdxouOUkIxYYZPFKK-gYFQ9cAyYm_ZheP9fuRvSgyCb8UTkR2fVDwTKvzMj1qehyMmnVoNzHMAKos3cfdnQRZf0sfIBxudvkPTW6qavmqcNSixKnWP08P"
+          alt="Moqueca de banana-da-terra servida em panela de barro"
+          class="dish-hero-image"
+        >
+
+        <div class="card-tags">
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="badge badge-vegan">
+            <span class="material-symbols-outlined icon-xs" aria-hidden="true">eco</span>
+            <span data-design-text-token="label-md">Vegano</span>
+          </span>
+          <span data-component-id="chip-gluten-free" data-component-type="chip" data-component-variant="with-icon" class="badge badge-gluten-free">
+            <span class="material-symbols-outlined icon-xs" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-md">Sem glúten</span>
+          </span>
+        </div>
+
+        <div class="dish-title-row">
+          <h1 class="page-title" data-design-text-token="headline-lg-mobile">
+            Moqueca de banana-da-terra
+          </h1>
+          <span class="dish-hero-price tabular-nums" data-design-text-token="headline-md">R$ 38,00</span>
+        </div>
+
+        <p class="dish-lead-text" data-design-text-token="body-lg">
+          Cozido aromático preparado na panela de barro com leite de coco artesanal e azeite de dendê, servido com arroz branco.
+        </p>
+      </section>
+
+      <!-- Ingredients -->
+      <section class="form-section-tight">
+        <h2 class="dish-card-title" data-design-text-token="title-md">Ingredientes</h2>
+        <p class="dish-card-desc" data-design-text-token="body-md">
+          Banana-da-terra madura, leite de coco fresco, azeite de dendê, pimentão vermelho e amarelo, tomate maduro, cebola roxa, alho, limão e coentro fresco.
+        </p>
+      </section>
+
+      <!-- Allergens Callout -->
+      <section aria-label="Informações de alergênicos" class="allergen-callout">
+        <span class="material-symbols-outlined icon-lg allergen-icon" aria-hidden="true">health_and_safety</span>
+        <div class="card-info">
+          <h2 class="field-label-md" data-design-text-token="title-sm">Alergênicos e preparo</h2>
+          <p class="dish-card-desc" data-design-text-token="body-md">
+            Não contém glúten, leite, ovos, soja ou frutos do mar. Preparado em panela dedicada sem contaminação cruzada.
+          </p>
+        </div>
+      </section>
+
+      <!-- Nutritional Information Card -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="nutrition-card"
+      >
+        <header class="nutrition-header">
+          <h2 class="dish-card-title" data-design-text-token="title-md">Informação nutricional</h2>
+          <span class="nutrition-portion tabular-nums" data-design-text-token="mono-sm">Porção 280 g</span>
+        </header>
+        <div class="grid-4-cols-sm">
+          <div class="nutrition-cell">
+            <span class="nutrition-value tabular-nums" data-design-text-token="title-sm">320</span>
+            <span class="nutrition-label" data-design-text-token="body-sm">kcal</span>
+          </div>
+          <div class="nutrition-cell">
+            <span class="nutrition-value tabular-nums" data-design-text-token="title-sm">42 g</span>
+            <span class="nutrition-label" data-design-text-token="body-sm">Carbo</span>
+          </div>
+          <div class="nutrition-cell">
+            <span class="nutrition-value tabular-nums" data-design-text-token="title-sm">6 g</span>
+            <span class="nutrition-label" data-design-text-token="body-sm">Prot</span>
+          </div>
+          <div class="nutrition-cell">
+            <span class="nutrition-value tabular-nums" data-design-text-token="title-sm">14 g</span>
+            <span class="nutrition-label" data-design-text-token="body-sm">Gord</span>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="bottom-action-bar">
+      <div class="stepper">
+        <button id="qty-minus" type="button" aria-label="Diminuir quantidade" class="stepper-btn">
+          <span class="material-symbols-outlined icon-md" aria-hidden="true">remove</span>
+        </button>
+        <span id="qty-value" class="stepper-value tabular-nums" data-design-text-token="title-md">1</span>
+        <button id="qty-plus" type="button" aria-label="Aumentar quantidade" class="stepper-btn">
+          <span class="material-symbols-outlined icon-md" aria-hidden="true">add</span>
+        </button>
+      </div>
+
+      <a
+        id="add-order-btn"
+        href="../resumo-pedido/ResumoPedido.html"
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        class="btn btn-primary btn-block"
+      >
+        <span class="material-symbols-outlined icon-md" aria-hidden="true">add_shopping_cart</span>
+        <span id="add-order-label" class="tabular-nums" data-design-text-token="label-lg">Adicionar ao pedido</span>
+      </a>
+    </footer>
+
+  </div>
+</body>
+</html>

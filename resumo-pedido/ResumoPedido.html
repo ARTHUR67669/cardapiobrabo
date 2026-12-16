@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resumo do Pedido | Cardápio Acessível</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/resumo-pedido.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Contextual Header -->
+    <header class="app-header app-header-contextual">
+      <a
+        href="../cardapio/Cardapio.html"
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        aria-label="Voltar ao cardápio"
+        class="btn-icon-back"
+      >
+        <span class="material-symbols-outlined icon-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="brand-group">
+        <h1 class="brand-title" data-design-text-token="headline-md">Resumo do pedido</h1>
+        <span class="brand-subtitle" data-design-text-token="body-sm">Mesa 04 • Restaurante Brasil em Cada Prato</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+
+      <!-- Confirmation Banner (hidden until submit) -->
+      <div id="order-confirmed" hidden role="status" class="status-banner">
+        <span class="material-symbols-outlined icon-md" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-md">Pedido enviado para a cozinha da Mesa 04.</span>
+      </div>
+
+      <!-- Order Items -->
+      <section aria-label="Itens do pedido" class="results-section">
+        <div class="results-header">
+          <h2 class="subsection-title" data-design-text-token="headline-sm">Itens selecionados</h2>
+          <span id="items-count" class="results-count tabular-nums" data-design-text-token="body-sm">3 itens</span>
+        </div>
+
+        <!-- Item 1 -->
+        <article data-unit-price="38" data-qty="1" class="order-item">
+          <div class="order-item-top">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrDn0vi64NNewxq5QUr7kjLXqafra-WllRaqfz54fwIdxNxocxoqLyBQp--_jll_8aTmQyKNcq2yilObylNIaUXpspg1h9XYTIWvdQ7TUuVOj50sNpLjMxbjnqww0iq-pkLwdxouOUkIxYYZPFKK-gYFQ9cAyYm_ZheP9fuRvSgyCb8UTkR2fVDwTKvzMj1qehyMmnVoNzHMAKos3cfdnQRZf0sfIBxudvkPTW6qavmqcNSixKnWP08P"
+              alt="Moqueca de banana-da-terra"
+              class="order-item-thumb"
+            >
+            <div class="dish-card-content">
+              <h3 class="dish-card-title" data-design-text-token="title-md">Moqueca de banana-da-terra</h3>
+              <p class="card-location" data-design-text-token="body-sm">280 g • Vegano • Sem glúten</p>
+              <span class="item-subtotal dish-card-price tabular-nums" data-design-text-token="title-sm">R$ 38,00</span>
+            </div>
+          </div>
+          <div class="order-item-controls">
+            <div class="stepper">
+              <button type="button" aria-label="Diminuir quantidade" class="item-minus stepper-btn stepper-btn-sm">
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">remove</span>
+              </button>
+              <span class="item-qty stepper-value stepper-value-sm tabular-nums" data-design-text-token="title-sm">1</span>
+              <button type="button" aria-label="Aumentar quantidade" class="item-plus stepper-btn stepper-btn-sm">
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">add</span>
+              </button>
+            </div>
+            <button type="button" class="item-remove">
+              <span class="material-symbols-outlined icon-sm" aria-hidden="true">delete</span>
+              <span data-design-text-token="label-md">Remover</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article data-unit-price="20" data-qty="2" class="order-item">
+          <div class="order-item-top">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrB_GBSkpZuRqZytl8x6QMBOWwSNPvQeKex-FKNGaZnOSnmwJ3yy56vhi-uNH7BHCuOWvO7kzxKzGwiQy_GzjDVP68ZJvABNy_fWdCmcoajZv8P_BGuHVM1ON4NTcdlMmJ1XuCotEcaiGBW96k5pX80VwhYL5Ct-48VarnZy5DY60Z1Eg853Zvr4uMv7bQ56TrlkB4sOZWkycC88BhMXrctIEOnA-skFYw_Ukj5e-hYXmQxscwFKVxLYK_M"
+              alt="Bolinhos de bacalhau"
+              class="order-item-thumb"
+            >
+            <div class="dish-card-content">
+              <h3 class="dish-card-title" data-design-text-token="title-md">Bolinhos de bacalhau</h3>
+              <p class="card-location" data-design-text-token="body-sm">Sem glúten • R$ 20,00 cada</p>
+              <span class="item-subtotal dish-card-price tabular-nums" data-design-text-token="title-sm">R$ 40,00</span>
+            </div>
+          </div>
+          <div class="order-item-controls">
+            <div class="stepper">
+              <button type="button" aria-label="Diminuir quantidade" class="item-minus stepper-btn stepper-btn-sm">
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">remove</span>
+              </button>
+              <span class="item-qty stepper-value stepper-value-sm tabular-nums" data-design-text-token="title-sm">2</span>
+              <button type="button" aria-label="Aumentar quantidade" class="item-plus stepper-btn stepper-btn-sm">
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">add</span>
+              </button>
+            </div>
+            <button type="button" class="item-remove">
+              <span class="material-symbols-outlined icon-sm" aria-hidden="true">delete</span>
+              <span data-design-text-token="label-md">Remover</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Kitchen Notes -->
+      <section aria-label="Observações para a cozinha" class="form-section-tight">
+        <label class="field-group">
+          <span class="field-label-md" data-design-text-token="title-sm">Observações e alergias para a cozinha</span>
+          <textarea
+            rows="2"
+            placeholder="Ex: Sem coentro na moqueca, atenção a alergia severa a amendoim..."
+            class="form-control"
+          ></textarea>
+        </label>
+      </section>
+
+      <!-- Order Summary Totals -->
+      <section aria-label="Resumo de valores" class="totals-card">
+        <h2 class="totals-title" data-design-text-token="title-md">Resumo de valores</h2>
+        <div class="totals-row">
+          <span class="card-description" data-design-text-token="body-md">Subtotal</span>
+          <span id="summary-subtotal" class="tabular-nums" data-design-text-token="body-md">R$ 78,00</span>
+        </div>
+        <div class="totals-row">
+          <span class="card-description" data-design-text-token="body-md">Taxa de serviço (10%)</span>
+          <span id="summary-fee" class="tabular-nums" data-design-text-token="body-md">R$ 7,80</span>
+        </div>
+        <div class="totals-row totals-row-final">
+          <span class="dish-card-title" data-design-text-token="title-md">Total da mesa</span>
+          <span id="summary-total" class="dish-hero-price tabular-nums" data-design-text-token="headline-md">R$ 85,80</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="bottom-action-bar">
+      <a
+        href="../cardapio/Cardapio.html"
+        data-component-id="button-secondary"
+        data-component-type="button"
+        data-component-variant="secondary"
+        class="btn btn-secondary"
+      >
+        + Itens
+      </a>
+      <button
+        id="confirm-order-btn"
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        type="button"
+        class="btn btn-primary btn-block"
+      >
+        <span class="material-symbols-outlined icon-md" aria-hidden="true">restaurant</span>
+        <span data-design-text-token="label-lg">Enviar pedido</span>
+      </button>
+    </footer>
+
+  </div>
+</body>
+</html>

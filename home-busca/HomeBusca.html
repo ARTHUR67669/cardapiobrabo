@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Busca | Cardápio Acessível</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/home-busca.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand-group">
+        <span class="brand-title" data-design-text-token="headline-md">MesaAberta</span>
+        <span class="brand-subtitle" data-design-text-token="body-sm">Cardápios acessíveis por QR code</span>
+      </div>
+      <button
+        id="open-qr-btn"
+        class="btn btn-secondary btn-sm"
+        data-component-id="button-secondary"
+        data-component-type="button"
+        data-component-variant="secondary"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="qr-modal"
+      >
+        <span class="material-symbols-outlined icon-sm" aria-hidden="true">qr_code_scanner</span>
+        <span data-design-text-token="label-md">Ler QR</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+
+      <!-- Search & Quick Dietary Filters -->
+      <section aria-label="Busca por restaurante" class="search-section">
+        <h1 class="page-title" data-design-text-token="headline-lg-mobile">
+          Encontre um cardápio acessível
+        </h1>
+
+        <label
+          class="field-group"
+          data-component-id="input-field-icon"
+          data-component-type="input-field"
+          data-component-variant="search"
+        >
+          <span class="sr-only" data-design-text-token="label-md">Buscar restaurante, bairro ou cozinha</span>
+          <div class="search-input-wrapper">
+            <span class="material-symbols-outlined search-icon icon-md" aria-hidden="true">search</span>
+            <input
+              id="search-input"
+              class="form-control form-control-search"
+              type="search"
+              placeholder="Buscar restaurante, bairro ou cozinha..."
+            >
+          </div>
+        </label>
+
+        <div class="quick-chips-row" role="group" aria-label="Atalhos de filtros">
+          <button
+            class="quick-chip"
+            data-component-id="chip-action"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-quick-diet="vegan"
+            aria-pressed="false"
+            type="button"
+          >
+            <span class="material-symbols-outlined icon-xs chip-icon-vegan" aria-hidden="true">eco</span>
+            <span data-design-text-token="label-md">Vegano</span>
+          </button>
+
+          <button
+            class="quick-chip"
+            data-component-id="chip-action"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-quick-diet="gluten-free"
+            aria-pressed="false"
+            type="button"
+          >
+            <span class="material-symbols-outlined icon-xs chip-icon-gluten" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-md">Sem glúten</span>
+          </button>
+
+          <button
+            class="quick-chip"
+            data-component-id="chip-action"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-quick-diet="lactose-free"
+            aria-pressed="false"
+            type="button"
+          >
+            <span class="material-symbols-outlined icon-xs chip-icon-lactose" aria-hidden="true">water_drop</span>
+            <span data-design-text-token="label-md">Sem lactose</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Restaurant Results -->
+      <section aria-label="Restaurantes próximos" class="results-section">
+        <div class="results-header">
+          <h2 class="section-title" data-design-text-token="headline-md">Restaurantes perto de você</h2>
+          <span id="results-count" class="results-count tabular-nums" aria-live="polite" data-design-text-token="body-sm">
+            2 locais encontrados
+          </span>
+        </div>
+
+        <div id="restaurant-list" class="restaurant-list">
+          <!-- Restaurant 1 -->
+          <a
+            href="../cardapio/Cardapio.html"
+            class="restaurant-card"
+            data-component-id="card-interactive"
+            data-component-type="card"
+            data-component-variant="interactive"
+            data-diet="vegan gluten-free"
+            data-cuisine="brasileira"
+            data-distance="350"
+          >
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrA2nXVe_G3wE_xQPVGyhVF5SWbBEtHwUTkHTNPwUqZxNMH7PYnEm6_fmIvCXKgl7PBtMCh1FElB-kuKdRtRXUTnvJSibaNIxYc_0cyRcjSs7IogTqVw-AYxWjTZyVH3l58yeGVxmZ0DGfAMqqjP_tZ_FPEhktajx2_XrUzM5DJlEsYm9f6EpZmvyApuVoXW1tfN-ISBdgwFTBGIbv1qgKrtN4wlEIyHt0Mbu9sg4S0M5Gb0kIBtlXM6XuawAQ"
+              alt="Salão acolhedor do Restaurante Brasil em Cada Prato"
+              class="card-image"
+            >
+            <div class="card-body">
+              <div class="card-header">
+                <div class="card-info">
+                  <h3 class="card-title" data-design-text-token="title-lg">Restaurante Brasil em Cada Prato</h3>
+                  <div class="card-meta" data-design-text-token="body-sm">
+                    <span class="card-rating">
+                      <span class="material-symbols-outlined icon-xs icon-filled" aria-hidden="true">star</span>
+                      <span class="tabular-nums">4,8 (142)</span>
+                    </span>
+                    <span aria-hidden="true">•</span>
+                    <span>Cozinha brasileira</span>
+                    <span aria-hidden="true">•</span>
+                    <span class="tabular-nums">$$</span>
+                  </div>
+                  <p class="card-location" data-design-text-token="body-sm">Vila Madalena • 350 m • Aberto até 22h</p>
+                </div>
+                <span class="material-symbols-outlined icon-lg card-chevron" aria-hidden="true">chevron_right</span>
+              </div>
+
+              <p class="card-description" data-design-text-token="body-md">
+                Pratos típicos com fotos reais, tabela nutricional e alerta claro de alergênicos.
+              </p>
+
+              <div class="card-tags">
+                <span class="badge badge-vegan" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon">
+                  <span class="material-symbols-outlined icon-xs" aria-hidden="true">eco</span>
+                  <span data-design-text-token="label-md">Opções veganas</span>
+                </span>
+                <span class="badge badge-gluten-free" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon">
+                  <span class="material-symbols-outlined icon-xs" aria-hidden="true">verified</span>
+                  <span data-design-text-token="label-md">Sem glúten</span>
+                </span>
+              </div>
+
+              <div class="card-footer">
+                <span class="card-price tabular-nums" data-design-text-token="body-sm">Pratos a partir de R$ 15,00</span>
+                <span class="card-cta" data-design-text-token="label-md">Ver cardápio</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Restaurant 2 -->
+          <a
+            href="../cardapio/Cardapio.html"
+            class="restaurant-card"
+            data-component-id="card-interactive"
+            data-component-type="card"
+            data-component-variant="interactive"
+            data-diet="vegan lactose-free"
+            data-cuisine="bistro"
+            data-distance="800"
+          >
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrCD61T8iZ1dyofJ1JnM_7nVMFpid_qrfA_n6akO-etpcMuylGg6LqmD2xwrGU90G-m8r0oOV6Z5XUtLkemXUQcPJQ_dGQkWsKboN4jhgZDyoYjRtypDqTzZIh1TuksIpzbwJBoYRTO3o2MqnwsPvw4glYkZpF_7b5i-o1bGVeNH_JH0B7hM0W8b3ergUi4n5Uok-1r_VIvQTkA8nKXvlJne5e_Gc2FG-aRolk-0QmTAPjFMkcPY4PMarXgw"
+              alt="Balcão iluminado do Quintal da Terra"
+              class="card-image"
+            >
+            <div class="card-body">
+              <div class="card-header">
+                <div class="card-info">
+                  <h3 class="card-title" data-design-text-token="title-lg">Quintal da Terra</h3>
+                  <div class="card-meta" data-design-text-token="body-sm">
+                    <span class="card-rating">
+                      <span class="material-symbols-outlined icon-xs icon-filled" aria-hidden="true">star</span>
+                      <span class="tabular-nums">4,9 (98)</span>
+                    </span>
+                    <span aria-hidden="true">•</span>
+                    <span>Bistrô vegetal</span>
+                    <span aria-hidden="true">•</span>
+                    <span class="tabular-nums">$$</span>
+                  </div>
+                  <p class="card-location" data-design-text-token="body-sm">Pinheiros • 800 m • Aberto até 21h30</p>
+                </div>
+                <span class="material-symbols-outlined icon-lg card-chevron" aria-hidden="true">chevron_right</span>
+              </div>
+
+              <p class="card-description" data-design-text-token="body-md">
+                Culinária 100% vegetal com ingredientes orgânicos e preparo livre de laticínios.
+              </p>
+
+              <div class="card-tags">
+                <span class="badge badge-vegan" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon">
+                  <span class="material-symbols-outlined icon-xs" aria-hidden="true">eco</span>
+                  <span data-design-text-token="label-md">100% Vegano</span>
+                </span>
+                <span class="badge badge-lactose-free" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon">
+                  <span class="material-symbols-outlined icon-xs" aria-hidden="true">water_drop</span>
+                  <span data-design-text-token="label-md">Sem lactose</span>
+                </span>
+              </div>
+
+              <div class="card-footer">
+                <span class="card-price tabular-nums" data-design-text-token="body-sm">Pratos a partir de R$ 28,00</span>
+                <span class="card-cta" data-design-text-token="label-md">Ver cardápio</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-state-icon">
+            <span class="material-symbols-outlined icon-xl" aria-hidden="true">search_off</span>
+          </div>
+          <div class="empty-state-copy">
+            <h3 class="section-title" data-design-text-token="headline-md">Nenhum resultado encontrado</h3>
+            <p class="empty-state-text" data-design-text-token="body-md">
+              Não encontramos restaurantes com essa combinação de busca e filtros. Tente remover um filtro ou buscar outro bairro.
+            </p>
+          </div>
+          <button
+            id="empty-clear-btn"
+            class="btn btn-primary"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="button"
+          >
+            <span class="material-symbols-outlined icon-sm" aria-hidden="true">restart_alt</span>
+            <span data-design-text-token="label-lg">Limpar filtros</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Filter Button (Mobile) -->
+    <div class="fab-wrapper">
+      <button
+        id="open-filter-sheet"
+        class="btn-fab"
+        data-component-id="button-fab"
+        data-component-type="button"
+        data-component-variant="fab"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="filter-sheet"
+      >
+        <span class="material-symbols-outlined icon-md" aria-hidden="true">tune</span>
+        <span data-design-text-token="label-lg">Filtros</span>
+        <span id="fab-filter-badge" class="fab-badge tabular-nums" hidden>0</span>
+      </button>
+    </div>
+
+    <!-- Bottom Sheet Filter Modal (Mobile) -->
+    <div id="filter-sheet" class="modal-backdrop modal-backdrop-bottom" role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title" hidden>
+      <div class="bottom-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+
+        <div class="modal-header">
+          <h2 id="filter-sheet-title" class="section-title" data-design-text-token="headline-md">Filtrar busca</h2>
+          <button id="close-filter-sheet" class="icon-close-btn" type="button" aria-label="Fechar filtros">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <fieldset class="filter-group">
+          <legend class="filter-legend" data-design-text-token="title-sm">Restrições alimentares</legend>
+          <div class="filter-options">
+            <label class="filter-pill">
+              <input type="checkbox" name="diet" value="vegan" class="sheet-diet filter-control">
+              <span>Vegano</span>
+            </label>
+            <label class="filter-pill">
+              <input type="checkbox" name="diet" value="gluten-free" class="sheet-diet filter-control">
+              <span>Sem glúten</span>
+            </label>
+            <label class="filter-pill">
+              <input type="checkbox" name="diet" value="lactose-free" class="sheet-diet filter-control">
+              <span>Sem lactose</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend class="filter-legend" data-design-text-token="title-sm">Tipo de cozinha</legend>
+          <div class="filter-options">
+            <label class="filter-pill">
+              <input type="checkbox" name="cuisine" value="brasileira" class="sheet-cuisine filter-control">
+              <span>Brasileira</span>
+            </label>
+            <label class="filter-pill">
+              <input type="checkbox" name="cuisine" value="bistro" class="sheet-cuisine filter-control">
+              <span>Bistrô vegetal</span>
+            </label>
+            <label class="filter-pill">
+              <input type="checkbox" name="cuisine" value="regional" class="sheet-cuisine filter-control">
+              <span>Caseira &amp; Regional</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend class="filter-legend" data-design-text-token="title-sm">Distância máxima</legend>
+          <div class="filter-options">
+            <label class="filter-pill">
+              <input type="radio" name="distance" value="all" checked class="sheet-distance filter-control">
+              <span>Qualquer distância</span>
+            </label>
+            <label class="filter-pill">
+              <input type="radio" name="distance" value="500" class="sheet-distance filter-control">
+              <span>Até 500 m</span>
+            </label>
+            <label class="filter-pill">
+              <input type="radio" name="distance" value="1000" class="sheet-distance filter-control">
+              <span>Até 1 km</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="sheet-actions">
+          <button
+            id="sheet-clear-btn"
+            class="btn btn-secondary btn-block"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+          >
+            Limpar
+          </button>
+          <button
+            id="sheet-apply-btn"
+            class="btn btn-primary btn-block"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="button"
+          >
+            Aplicar filtros
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="Navegação principal" class="bottom-nav">
+      <a href="HomeBusca.html" aria-current="page" class="nav-link is-active">
+        <span class="material-symbols-outlined icon-lg icon-filled" aria-hidden="true">explore</span>
+        <span data-design-text-token="label-md">Explorar</span>
+      </a>
+      <a href="../cadastrar-prato/CadastrarPrato.html" class="nav-link">
+        <span class="material-symbols-outlined icon-lg" aria-hidden="true">storefront</span>
+        <span data-design-text-token="label-md">Painel</span>
+      </a>
+    </nav>
+
+    <!-- QR Scanner Modal -->
+    <div id="qr-modal" class="modal-backdrop modal-backdrop-center" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" hidden>
+      <div class="qr-dialog">
+        <div class="modal-header">
+          <h2 id="qr-modal-title" class="section-title" data-design-text-token="headline-md">Ler QR code da mesa</h2>
+          <button id="close-qr-btn" class="icon-close-btn" type="button" aria-label="Fechar leitor">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="qr-viewfinder">
+          <span class="material-symbols-outlined icon-display qr-viewfinder-icon" aria-hidden="true">qr_code_scanner</span>
+          <span class="qr-viewfinder-hint" data-design-text-token="body-sm">Aponte para o código da mesa</span>
+        </div>
+
+        <a
+          href="../cardapio/Cardapio.html"
+          class="btn btn-primary btn-block"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+        >
+          <span class="material-symbols-outlined icon-md" aria-hidden="true">restaurant_menu</span>
+          <span data-design-text-token="label-lg">Abrir cardápio — Mesa 04</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

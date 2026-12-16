@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar Prato | Cardápio Acessível</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/cadastrar-prato.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Contextual Header -->
+    <header class="app-header app-header-contextual">
+      <a
+        href="../home-busca/HomeBusca.html"
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        aria-label="Voltar ao painel"
+        class="btn-icon-back"
+      >
+        <span class="material-symbols-outlined icon-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="brand-group">
+        <h1 class="brand-title" data-design-text-token="headline-md">Cadastrar novo prato</h1>
+        <span class="brand-subtitle" data-design-text-token="body-sm">Restaurante Brasil em Cada Prato</span>
+      </div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="app-main app-main-form">
+
+      <!-- Success Feedback Banner (hidden until save) -->
+      <div id="save-feedback" hidden role="status" class="status-banner">
+        <span class="material-symbols-outlined icon-md" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-md">Prato salvo no cardápio com sucesso.</span>
+      </div>
+
+      <form id="dish-form" class="search-section">
+
+        <!-- Section 1: Photo Upload -->
+        <section aria-label="Foto do prato" class="form-section-tight">
+          <h2 class="subsection-title" data-design-text-token="headline-sm">Foto do prato</h2>
+          <label class="upload-dropzone">
+            <img id="photo-preview" src="" alt="Prévia da foto do prato" hidden class="upload-preview">
+            <div id="photo-placeholder" class="upload-placeholder">
+              <div class="upload-icon-circle">
+                <span class="material-symbols-outlined icon-lg" aria-hidden="true">photo_camera</span>
+              </div>
+              <span class="field-label-md" data-design-text-token="title-sm">Adicionar foto do prato</span>
+              <span class="card-location" data-design-text-token="body-sm">JPG ou PNG até 5 MB</span>
+            </div>
+            <input id="dish-photo" type="file" accept="image/*" class="sr-only">
+          </label>
+        </section>
+
+        <!-- Section 2: Basic Information -->
+        <section aria-label="Informações básicas" class="form-section">
+          <h2 class="subsection-title" data-design-text-token="headline-sm">Informações básicas</h2>
+
+          <label class="field-group">
+            <span class="field-label" data-design-text-token="label-md">Nome do prato *</span>
+            <input
+              id="dish-name"
+              type="text"
+              required
+              placeholder="Ex: Moqueca de banana-da-terra"
+              class="form-control"
+            >
+          </label>
+
+          <label class="field-group">
+            <span class="field-label" data-design-text-token="label-md">Categoria *</span>
+            <select id="dish-category" class="form-control">
+              <option value="entradas">Entradas</option>
+              <option value="pratos" selected>Pratos principais</option>
+              <option value="sobremesas">Sobremesas</option>
+              <option value="bebidas">Bebidas</option>
+            </select>
+          </label>
+
+          <div class="grid-2-cols">
+            <label class="field-group">
+              <span class="field-label" data-design-text-token="label-md">Preço (R$) *</span>
+              <input
+                id="dish-price"
+                type="text"
+                inputmode="decimal"
+                required
+                placeholder="38,00"
+                class="form-control form-control-mono tabular-nums"
+              >
+            </label>
+
+            <label class="field-group">
+              <span class="field-label" data-design-text-token="label-md">Porção</span>
+              <input
+                id="dish-portion"
+                type="text"
+                placeholder="280 g"
+                class="form-control form-control-mono tabular-nums"
+              >
+            </label>
+          </div>
+
+          <label class="field-group">
+            <span class="field-label" data-design-text-token="label-md">Descrição para o cliente *</span>
+            <textarea
+              id="dish-description"
+              rows="3"
+              required
+              placeholder="Descreva ingredientes principais, modo de preparo e acompanhamentos..."
+              class="form-control"
+            ></textarea>
+          </label>
+        </section>
+
+        <!-- Section 3: Dietary Restrictions & Allergens -->
+        <section aria-label="Restrições e alergênicos" class="form-section">
+          <h2 class="subsection-title" data-design-text-token="headline-sm">Restrições e alergênicos</h2>
+
+          <fieldset class="filter-group">
+            <legend class="field-label" data-design-text-token="label-md">Selos alimentares</legend>
+            <div class="filter-options">
+              <label class="filter-pill filter-pill-surface">
+                <input type="checkbox" name="diet" value="vegan" class="filter-control">
+                <span class="material-symbols-outlined icon-xs chip-icon-vegan" aria-hidden="true">eco</span>
+                <span>Vegano</span>
+              </label>
+              <label class="filter-pill filter-pill-surface">
+                <input type="checkbox" name="diet" value="gluten-free" class="filter-control">
+                <span class="material-symbols-outlined icon-xs chip-icon-gluten" aria-hidden="true">verified</span>
+                <span>Sem glúten</span>
+              </label>
+              <label class="filter-pill filter-pill-surface">
+                <input type="checkbox" name="diet" value="lactose-free" class="filter-control">
+                <span class="material-symbols-outlined icon-xs chip-icon-lactose" aria-hidden="true">water_drop</span>
+                <span>Sem lactose</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend class="field-label" data-design-text-token="label-md">Alergênicos presentes no prato</legend>
+            <div class="grid-2-cols-sm">
+              <label class="check-card">
+                <input type="checkbox" name="allergen" value="gluten" class="filter-control">
+                <span>Glúten</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" name="allergen" value="leite" class="filter-control">
+                <span>Leite</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" name="allergen" value="ovos" class="filter-control">
+                <span>Ovos</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" name="allergen" value="soja" class="filter-control">
+                <span>Soja</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" name="allergen" value="amendoim" class="filter-control">
+                <span>Amendoim</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" name="allergen" value="frutos-mar" class="filter-control">
+                <span>Frutos do mar</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <label class="field-group">
+            <span class="field-label" data-design-text-token="label-md">Observação de preparo</span>
+            <input
+              id="dish-prep-note"
+              type="text"
+              placeholder="Ex: Preparado em panela dedicada sem contaminação cruzada"
+              class="form-control"
+            >
+          </label>
+        </section>
+
+        <!-- Section 4: Nutritional Info -->
+        <section aria-label="Informação nutricional" class="form-section">
+          <h2 class="subsection-title" data-design-text-token="headline-sm">Informação nutricional</h2>
+          <div class="grid-2-cols">
+            <label class="field-group">
+              <span class="field-label" data-design-text-token="label-md">Calorias (kcal)</span>
+              <input type="number" min="0" placeholder="320" class="form-control form-control-mono tabular-nums">
+            </label>
+            <label class="field-group">
+              <span class="field-label" data-design-text-token="label-md">Carboidratos (g)</span>
+              <input type="number" min="0" placeholder="42" class="form-control form-control-mono tabular-nums">
+            </label>
+            <label class="field-group">
+              <span class="field-label" data-design-text-token="label-md">Proteínas (g)</span>
+              <input type="number" min="0" placeholder="6" class="form-control form-control-mono tabular-nums">
+            </label>
+            <label class="field-group">
+              <span class="field-label" data-design-text-token="label-md">Gorduras (g)</span>
+              <input type="number" min="0" placeholder="14" class="form-control form-control-mono tabular-nums">
+            </label>
+          </div>
+        </section>
+
+        <!-- Section 5: Availability -->
+        <section aria-label="Disponibilidade" class="availability-card">
+          <label class="availability-row">
+            <div class="card-info">
+              <span class="field-label-md" data-design-text-token="title-sm">Disponível no cardápio QR</span>
+              <span class="card-location" data-design-text-token="body-sm">Exibir imediatamente para clientes na mesa</span>
+            </div>
+            <input type="checkbox" checked class="checkbox-lg">
+          </label>
+        </section>
+
+      </form>
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="bottom-action-bar">
+      <a
+        href="../home-busca/HomeBusca.html"
+        data-component-id="button-secondary"
+        data-component-type="button"
+        data-component-variant="secondary"
+        class="btn btn-secondary"
+      >
+        Cancelar
+      </a>
+      <button
+        id="save-dish-btn"
+        type="submit"
+        form="dish-form"
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        class="btn btn-primary btn-block"
+      >
+        <span class="material-symbols-outlined icon-md" aria-hidden="true">check</span>
+        <span data-design-text-token="label-lg">Salvar prato</span>
+      </button>
+    </footer>
+
+  </div>
+</body>
+</html>
