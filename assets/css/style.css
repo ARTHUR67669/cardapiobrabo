@@ -158,7 +158,7 @@ textarea:focus-visible {
 .icon-display { font-size: 40px; }
 
 /* ==========================================================================
-   Layout Shell & Headers
+   Layout Shell & Headers (Mobile First)
    ========================================================================== */
 .app-shell {
   min-height: 100vh;
@@ -660,6 +660,7 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   gap: var(--space-gutter-sm);
+  flex: 1;
 }
 
 .card-header {
@@ -731,7 +732,7 @@ textarea:focus-visible {
 
 .card-footer {
   padding-top: var(--space-gutter-sm);
-  margin-top: var(--space-gutter-xs);
+  margin-top: auto;
   border-top: 1px solid var(--color-dark-outline-variant);
   display: flex;
   align-items: center;
@@ -1355,4 +1356,250 @@ textarea:focus-visible {
   line-height: 18px;
   letter-spacing: 0.1px;
   color: var(--color-dark-on-surface-variant);
+}
+
+/* ==========================================================================
+   Tablet & Desktop Responsive Layout (>= 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  body {
+    background-color: #0B0B0B;
+  }
+
+  /* Shell & Header */
+  .app-shell {
+    max-width: 1120px;
+    border-left: 1px solid var(--color-dark-outline-variant);
+    border-right: 1px solid var(--color-dark-outline-variant);
+  }
+
+  .app-header {
+    order: 1;
+    padding: var(--space-gutter-xl) var(--space-section);
+  }
+
+  .brand-title {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .page-title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  /* Bottom Navigation -> Horizontal Top Sub-Navigation */
+  .bottom-nav {
+    order: 2;
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    max-width: 100%;
+    justify-content: flex-start;
+    gap: var(--space-gutter-md);
+    padding: var(--space-gutter-sm) var(--space-section);
+    border-top: none;
+    border-bottom: 1px solid var(--color-dark-outline-variant);
+  }
+
+  .bottom-nav .nav-link {
+    flex-direction: row;
+    gap: var(--space-gutter-sm);
+    font-size: 14px;
+    line-height: 20px;
+    padding: var(--space-gutter-sm) var(--space-gutter-md);
+    border-radius: var(--radius-md);
+  }
+
+  .bottom-nav .nav-link.is-active {
+    background-color: var(--color-dark-secondary-container);
+  }
+
+  /* Category Tabs (Cardápio) */
+  .tabs-bar {
+    order: 2;
+  }
+
+  .tabs-list {
+    padding: 0 var(--space-section);
+    gap: var(--space-gutter-xl);
+  }
+
+  /* Main Container */
+  .app-main {
+    order: 3;
+    padding: var(--space-section) var(--space-section) 96px;
+    gap: var(--space-section);
+  }
+
+  .app-main-compact,
+  .app-main-form {
+    padding-bottom: 112px;
+  }
+
+  /* Home Busca: 2-Column Restaurant Grid */
+  .restaurant-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-gutter-lg);
+  }
+
+  .card-image {
+    height: 200px;
+  }
+
+  /* Cardápio: 2-Column Dish Grid */
+  .menu-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-gutter-lg);
+  }
+
+  .menu-panel > .section-title,
+  .menu-panel > .card-description {
+    grid-column: 1 / -1;
+  }
+
+  .dish-card-thumb {
+    width: 112px;
+    height: 112px;
+  }
+
+  /* Detalhe do Prato: 2-Column Split View */
+  .app-main:has(.dish-hero-image) {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+    gap: var(--space-gutter-xl);
+  }
+
+  .app-main:has(.dish-hero-image) > .search-section {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+  }
+
+  .dish-hero-image {
+    height: 320px;
+  }
+
+  /* Resumo do Pedido: Items Left + Sticky Totals Right */
+  .app-main:has(.totals-card) {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    gap: var(--space-gutter-xl);
+  }
+
+  .app-main:has(.totals-card) > .status-banner {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .app-main:has(.totals-card) > .results-section {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .app-main:has(.totals-card) > .form-section-tight {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .app-main:has(.totals-card) > .totals-card {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    position: sticky;
+    top: 24px;
+  }
+
+  /* Cadastrar Prato: 2-Column Admin Form Grid */
+  #dish-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-gutter-xl);
+  }
+
+  #dish-form > section:nth-child(1) {
+    grid-column: 1;
+  }
+
+  #dish-form > section:nth-child(2) {
+    grid-column: 2;
+  }
+
+  #dish-form > section:nth-child(3) {
+    grid-column: 1;
+  }
+
+  #dish-form > section:nth-child(4) {
+    grid-column: 2;
+  }
+
+  #dish-form > section:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+
+  .upload-dropzone {
+    min-height: 220px;
+  }
+
+  .upload-preview {
+    height: 220px;
+  }
+
+  /* Floating Filter Button & Bottom Action Bar */
+  .fab-wrapper {
+    bottom: 24px;
+    max-width: 1120px;
+    padding: 0 var(--space-section);
+  }
+
+  .bottom-action-bar {
+    max-width: 1120px;
+    padding: var(--space-gutter-lg) var(--space-section);
+    justify-content: flex-end;
+  }
+
+  .bottom-action-bar .btn-block {
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 240px;
+  }
+
+  /* Modals Centered on Desktop */
+  .modal-backdrop {
+    max-width: 100%;
+  }
+
+  .modal-backdrop-bottom {
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-section);
+  }
+
+  .bottom-sheet {
+    max-width: 540px;
+    width: 100%;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-dark-outline-variant);
+    padding: var(--space-gutter-xl);
+  }
+
+  .sheet-handle {
+    display: none;
+  }
+
+  .qr-dialog {
+    max-width: 420px;
+  }
+}
+
+/* ==========================================================================
+   Wide Desktop Refinements (>= 1024px)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .grid-2-cols-sm {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
